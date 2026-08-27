@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bank-batch-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bank_batch_db
+      MYSQL_USER: bankbatch
+      MYSQL_PASSWORD: bankbatch
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - bank-batch-mysql-data:/var/lib/mysql
+
+volumes:
+  bank-batch-mysql-data:
